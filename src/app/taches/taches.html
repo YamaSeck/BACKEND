@@ -1,0 +1,41 @@
+<div class="taches-container">
+  <h2>Gestion des Tâches</h2>
+
+  <!-- 🧾 Formulaire d’ajout -->
+  <div class="form">
+    <input type="text" placeholder="Titre de la tâche" [(ngModel)]="nouvelleTache.titre">
+    <input type="text" placeholder="Responsable" [(ngModel)]="nouvelleTache.responsable">
+    <input type="date" [(ngModel)]="nouvelleTache.echeance">
+    <button (click)="ajouterTache()">Ajouter</button>
+  </div>
+
+  <!-- 📋 Liste des tâches -->
+  <table>
+    <thead>
+      <tr>
+        <th>Titre</th>
+        <th>Responsable</th>
+        <th>État</th>
+        <th>Échéance</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let tache of taches; let i = index">
+        <td>{{ tache.titre }}</td>
+        <td>{{ tache.responsable }}</td>
+        <td>
+          <select [(ngModel)]="tache.etat" (change)="changerEtat(tache, tache.etat)">
+            <option>En attente</option>
+            <option>En cours</option>
+            <option>Terminée</option>
+          </select>
+        </td>
+        <td>{{ tache.echeance }}</td>
+        <td>
+          <button class="delete" (click)="supprimerTache(i)">Supprimer</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

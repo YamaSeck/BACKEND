@@ -1,0 +1,41 @@
+<div class="roles-container">
+  <h2>Gestion des rôles</h2>
+
+  <form [formGroup]="userForm" (ngSubmit)="onSubmit()" class="form-section">
+    <input type="text" formControlName="nom" placeholder="Nom" />
+    <input type="text" formControlName="prenom" placeholder="Prénom" />
+    <input type="email" formControlName="email" placeholder="Email professionnel" />
+    <select formControlName="role">
+      <option value="">-- Choisir un rôle --</option>
+      <option *ngFor="let r of rolesDisponibles" [value]="r">{{ r }}</option>
+    </select>
+
+    <button type="submit">{{ isEditing ? 'Modifier' : 'Ajouter' }}</button>
+  </form>
+
+  <div class="users-list" *ngIf="utilisateurs.length; else noUsers">
+    <div class="user-card" *ngFor="let u of utilisateurs">
+      <div class="info">
+        <strong>{{ u.prenom }} {{ u.nom }}</strong>
+        <p>{{ u.email }}</p>
+      </div>
+
+      <div class="role" [ngClass]="getRoleClass(u.role)">
+        {{ u.role }}
+      </div>
+
+      <div class="actions">
+        <select #roleSel (change)="changeRole(u, roleSel.value)" [value]="u.role">
+        <option *ngFor="let r of rolesDisponibles" [value]="r">{{ r }}</option>
+        </select>
+
+        <button (click)="editUser(u)">✏️</button>
+        <button (click)="deleteUser(u.id)">🗑️</button>
+      </div>
+    </div>
+  </div>
+
+  <ng-template #noUsers>
+    <p class="vide">Aucun utilisateur enregistré.</p>
+  </ng-template>
+</div>

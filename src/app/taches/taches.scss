@@ -1,0 +1,67 @@
+.taches-container {
+  max-width: 900px;
+  margin-left: 150px;
+  background: #fff;
+  border-radius: 12px;
+  padding: 50px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+  border-color: #f6faf7;
+
+  h2 {
+    text-align: center;
+    color: #184938;
+    margin-bottom: 20px;
+  }
+
+  .form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+
+    input, select {
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      flex: 1;
+    }
+
+    button {
+      background: #3CA27F;
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+
+    th, td {
+      padding: 10px;
+      text-align: left;
+      border-bottom: 1px solid #DBE1E0;
+    }
+
+    th {
+      background: #f6faf7;
+      color:#184938;
+    }
+
+    select {
+      padding: 4px;
+      border-radius: 5px;
+    }
+
+    .delete {
+      background: #c62828;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      padding: 6px 10px;
+      cursor: pointer;
+    }
+  }
+}

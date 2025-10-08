@@ -1,0 +1,91 @@
+.evenements-container {
+  max-width: 900px;
+  margin: 30px auto;
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+
+  h2 {
+    text-align: center;
+    color: #184938;
+    margin-bottom: 20px;
+  }
+}
+
+.form-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  input, textarea {
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    width: 100%;
+  }
+
+  button {
+    margin-top: 10px;
+    background: #3ca27f;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+  }
+
+  button:hover {
+    background: #2b7d61;
+  }
+}
+
+.membres {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 10px;
+
+  label {
+    font-size: 14px;
+  }
+}
+
+.evenement-card {
+  border-left: 5px solid #3ca27f;
+  background: #f9f9f9;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  transition: transform 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+
+  .actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+
+    button {
+      background: #184938;
+      color: white;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    button:hover {
+      background: #3ca27f;
+    }
+  }
+}
+
+.vide {
+  text-align: center;
+  color: #8c8c8c;
+}

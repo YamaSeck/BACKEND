@@ -1,0 +1,134 @@
+/* === Variables === */
+$boa-green: #184938;
+$boa-accent: #3CA27F;
+$neutral-light: #f6faf7;
+$neutral-border: #e6ece6;
+$neutral-text: #333;
+
+/* === Layout global === */
+.layout {
+  display: flex;
+  min-height: 100vh;
+  background: $neutral-light;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: $neutral-text;
+}
+
+/* === Sidebar === */
+.sidebar {
+  width: 220px;
+  background: #fff;
+  border-right: 1px solid $neutral-border;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Brand/logo */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  .logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    object-fit: cover;
+  }
+
+  .brand-text {
+    font-weight: bold;
+    color: $boa-green;
+    font-size: 16px;
+  }
+}
+
+/* Menu */
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  .menu-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    color: $neutral-text;
+    font-weight: 500;
+    transition: 0.2s;
+
+    &:hover {
+      background: rgba($boa-green, 0.07);
+      color: $boa-green;
+    }
+
+    &.active {
+      background: rgba($boa-green, 0.12);
+      color: $boa-green;
+      font-weight: 600;
+    }
+  }
+}
+
+/* === Main === */
+.main {
+  flex: 1;
+  padding: 20px 30px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* === Header === */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+
+  .search {
+    flex: 1;
+    padding: 10px 12px;
+    border: 1px solid $neutral-border;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+    transition: 0.2s;
+
+    &:focus {
+      border-color: $boa-accent;
+      box-shadow: 0 0 0 2px rgba($boa-accent, 0.15);
+    }
+  }
+
+  .notif-btn {
+    background: $neutral-light;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 12px;
+    cursor: pointer;
+    transition: 0.2s;
+    margin-left: 16px;
+
+    &:hover {
+      background: darken($boa-green, 5%);
+    }
+  }
+}
+
+/* === Responsive === */
+@media (max-width: 900px) {
+  .sidebar {
+    display: none;
+  }
+
+  .main {
+    padding: 16px;
+  }
+}

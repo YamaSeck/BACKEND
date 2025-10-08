@@ -1,0 +1,48 @@
+<div class="evenements-container">
+  <h2>📅 Gestion des événements</h2>
+
+  <!-- 🧾 Formulaire -->
+  <form [formGroup]="evenementForm" (ngSubmit)="onSubmit()" class="form-section">
+    <input type="text" formControlName="titre" placeholder="Titre de l'événement" required />
+    <input type="date" formControlName="date" required />
+    <input type="text" formControlName="lieu" placeholder="Lieu" required />
+    <textarea formControlName="description" placeholder="Description" required></textarea>
+
+    <h4>Inviter des membres :</h4>
+    <div class="membres">
+      <label *ngFor="let membre of membresBOA">
+        <input
+          type="checkbox"
+          [checked]="evenementForm.value.invites?.includes(membre)"
+          (change)="toggleInvite(membre)" />
+        {{ membre }}
+      </label>
+    </div>
+
+    <button type="submit">
+      {{ isEditing ? 'Modifier' : 'Créer' }} l'événement
+    </button>
+  </form>
+
+  <hr />
+
+  <!-- 📋 Liste des événements -->
+  <div *ngIf="evenements.length; else vide">
+    <div class="evenement-card" *ngFor="let e of evenements">
+      <h3>{{ e.titre }}</h3>
+      <p><strong>Date :</strong> {{ e.date }}</p>
+      <p><strong>Lieu :</strong> {{ e.lieu }}</p>
+      <p>{{ e.description }}</p>
+      <p><strong>Invités :</strong> {{ e.invites.join(', ') || 'Aucun' }}</p>
+
+      <div class="actions">
+        <button type="button" (click)="editEvenement(e)">✏️ Modifier</button>
+        <button type="button" (click)="deleteEvenement(e.id)">🗑️ Supprimer</button>
+      </div>
+    </div>
+  </div>
+
+  <ng-template #vide>
+    <p class="vide">Aucun événement pour le moment.</p>
+  </ng-template>
+</div>

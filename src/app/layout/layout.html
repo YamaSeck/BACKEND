@@ -1,0 +1,49 @@
+<div class="layout">
+  <!-- Barre latérale -->
+  <aside class="sidebar">
+    <div class="brand">
+    <img src="/assets/BOA.jpg" alt="Logo BOA" class="logo">
+      <span class="brand-text">BOA Connect</span>
+    </div>
+
+    <nav class="menu">
+      <a routerLink="/" routerLinkActive="active" class="menu-item">
+        <span class="icon">🏠</span><span>Dashboard</span>
+      </a>
+      <a routerLink="/publications" routerLinkActive="active" class="menu-item">
+        <span class="icon">📰</span><span>Publications</span>
+      </a>
+
+      <a routerLink="/taches" routerLinkActive="active" class="menu-item">
+        <span class="icon">✅</span><span>Tâches</span>
+      </a>
+      <a routerLink="/evenements" routerLinkActive="active" class="menu-item">
+        <span class="icon">📅 </span><span>Événements </span>
+      </a>
+      <a routerLink="/roles" routerLinkActive="active" class="menu-item">
+        <span class="icon">💡</span><span>Gestions des roles</span>
+      </a>
+      <a routerLink="/applications" routerLinkActive="active" class="menu-item">
+        <span class="icon">🧩</span><span>Applications</span>
+      </a>
+      <a routerLink="/profil" routerLinkActive="active" class="menu-item">
+        <span class="icon">👤</span><span>Profil</span>
+      </a>
+      <a routerLink="/parametres" routerLinkActive="active" class="menu-item">
+        <span class="icon">⚙️</span><span>Paramètres</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Contenu principal -->
+  <main class="main">
+    <!-- En-tête -->
+    <header class="header">
+      <input type="text" placeholder="Rechercher..." class="search" />
+      <button routerLink="/notifications" routerLinkActive="active"  class="notif-btn">🔔</button>
+    </header>
+
+    <!-- Contenu dynamique de chaque page -->
+    <router-outlet></router-outlet>
+  </main>
+</div>

@@ -1,0 +1,72 @@
+<div class="auth-container">
+  <h2>Créer un compte employé</h2>
+
+  <form [formGroup]="registerForm" (ngSubmit)="onRegister()">
+    <div class="form-group">
+      <label>Nom</label>
+      <input type="text" formControlName="nom" placeholder="Ex: Diop">
+      <div class="error" *ngIf="f['nom'].touched && f['nom'].invalid">
+        Le nom est obligatoire.
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Prénom</label>
+      <input type="text" formControlName="prenom" placeholder="Ex: Mariama">
+      <div class="error" *ngIf="f['prenom'].touched && f['prenom'].invalid">
+        Le prénom est obligatoire.
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Département</label>
+      <input type="text" formControlName="departement" placeholder="Ex: Informatique">
+      <div class="error" *ngIf="f['departement'].touched && f['departement'].invalid">
+        Le département est obligatoire.
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Poste</label>
+      <input type="text" formControlName="poste" placeholder="Ex: Analyste développeur">
+      <div class="error" *ngIf="f['poste'].touched && f['poste'].invalid">
+        Le poste est obligatoire.
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Numéro professionnel</label>
+      <input type="text" formControlName="numeroProfessionnel" placeholder="Ex: 33214567">
+      <div class="error" *ngIf="f['numeroProfessionnel'].touched && f['numeroProfessionnel'].invalid">
+        Numéro professionnel invalide (au moins 5 chiffres).
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Email professionnel</label>
+      <input type="email" formControlName="email" placeholder="prenom.nom@ugb.edu.sn">
+      <div class="error" *ngIf="f['email'].touched && f['email'].invalid">
+        <div *ngIf="f['email'].errors?.['required']">L'email est requis.</div>
+        <div *ngIf="f['email'].errors?.['email']">Format d'email invalide.</div>
+        <div *ngIf="f['email'].errors?.['invalidDomain']">
+          L'adresse e-mail doit se terminer par @ugb.edu.sn
+        </div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Mot de passe</label>
+      <input type="password" formControlName="password" placeholder="********">
+      <div class="error" *ngIf="f['password'].touched && f['password'].invalid">
+        Le mot de passe est obligatoire.
+      </div>
+    </div>
+
+    <button type="submit">Créer le compte</button>
+  </form>
+
+  <div class="message success" *ngIf="successMessage">{{ successMessage }}</div>
+  <div class="message error" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+  <p>Déjà un compte ? <a routerLink="/auth">Se connecter</a></p>
+</div>
