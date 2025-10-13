@@ -11,6 +11,7 @@ import { ApplicationsComponent } from './applications/applications';
 import { ProfilComponent } from './profil/profil';
 import { ParametresComponent } from './parametres/parametres';
 import{ RolesComponent } from './roles/roles';
+import { PublicationsComponent } from './publications/publications';
 
 export const routes: Routes = [
  
@@ -26,7 +27,9 @@ export const routes: Routes = [
       { path: 'applications', component: ApplicationsComponent },
       { path: 'profil', component: ProfilComponent },
       { path: 'parametres', component: ParametresComponent },
-      { path: 'roles', component: RolesComponent }
+      { path: 'roles', component: RolesComponent },
+      { path: 'publications', component: PublicationsComponent }
+    
     ],
   },
   { path: 'auth', component: AuthComponent },

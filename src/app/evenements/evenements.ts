@@ -25,10 +25,7 @@ export class EvenementsComponent {
   editingId: number | null = null;
 
   membresBOA = [
-    'amadou.sow@ugb.edu.sn',
-    'mariama.seck@ugb.edu.sn',
-    'fatou.ndiaye@ugb.edu.sn',
-    'mbaye.diop@ugb.edu.sn'
+    'sall.mbaye1@ugb.edu.sn',
   ];
 
   constructor(private fb: FormBuilder) {

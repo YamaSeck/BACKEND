@@ -1,0 +1,91 @@
+.publications-container {
+  padding: 20px;
+
+  h2 {
+    color: #184938;
+    margin-bottom: 20px;
+  }
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+
+  input, textarea {
+    padding: 10px;
+    border: 1px solid #dbe1e0;
+    border-radius: 6px;
+    font-size: 1rem;
+  }
+
+  button {
+    padding: 10px;
+    background-color: #3ca27f;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.2s;
+
+    &:hover {
+      background-color: #2e7d62;
+    }
+
+    &:nth-child(2) {
+      background-color: #8c8c8c;
+      &:hover { background-color: #666; }
+    }
+  }
+}
+
+.publication-card {
+  background-color: #ffffff;
+  padding: 15px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+
+  h3 { margin: 0 0 8px; color: #184938; }
+
+  .meta {
+    font-size: 0.9rem;
+    color: #8c8c8c;
+    margin-bottom: 10px;
+  }
+
+  .actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+
+    button {
+      background-color: #184938;
+      color: #fff;
+      padding: 6px 10px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+
+      &:hover {
+        background-color: #3ca27f;
+      }
+
+      &:last-child {
+        background-color:  #184938;
+        &:hover {
+          background-color:  #184938;
+        }
+      }
+    }
+  }
+}
+
+.empty {
+  text-align: center;
+  color: #8c8c8c;
+  margin-top: 20px;
+}

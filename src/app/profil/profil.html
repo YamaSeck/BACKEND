@@ -1,1 +1,32 @@
-<p>profil works!</p>
+<div class="profil-page container-fluid p-4">
+  <div class="profil-card card shadow p-3">
+    <!-- HEADER -->
+   <div class="profil-card text-center p-4 shadow">
+    <!-- PHOTO -->
+   <div class="avatar">M</div> 
+        <h2>{{ nom }}</h2>
+        <h5>{{ poste }} - {{ service }}</h5>
+        <span class="badge bg-primary">{{ role }}</span>
+      </div>
+    </div>
+
+    <hr>
+
+    <!-- INFORMATIONS PERSONNELLES -->
+    <div class="infos mb-3">
+      <p><strong>📍 Localisation :</strong> {{ localisation }}</p>
+      <p><strong>📧 Email :</strong> {{ email }}</p>
+      <p><strong>📞 Téléphone :</strong> {{ telephone }}</p>
+      <p><strong>Dernière connexion :</strong> {{ derniereConnexion }}</p>
+    </div>
+
+    <hr>
+
+    <!-- ACTIONS -->
+    <div class="actions d-flex gap-2">
+      <button class="btn btn-success">Modifier le profil</button>
+      <button class="btn btn-warning">Changer le mot de passe</button>
+      <button class="btn btn-info">Voir organigramme</button>
+    </div>
+  </div>
+

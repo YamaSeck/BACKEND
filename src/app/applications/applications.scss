@@ -1,0 +1,42 @@
+.apps-container {
+  padding: 20px;
+
+  h1 {
+    margin-bottom: 20px;
+    font-size: 24px;
+    font-weight: bold;
+    color: #184938; // ta couleur BOA
+  }
+}
+
+.apps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px;
+}
+
+.app-card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 15px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+
+  img {
+    max-width: 80px;
+    height: auto;
+    margin-bottom: 10px;
+  }
+
+  span {
+    display: block;
+    font-weight: 600;
+    color: #184938;
+  }
+
+  &:hover {
+    transform: translateY(-5px);
+  }
+}

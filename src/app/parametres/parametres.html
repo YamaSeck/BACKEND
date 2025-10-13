@@ -1,1 +1,41 @@
-<p>parametres works!</p>
+<div class="settings-container">
+  <h1>Paramètres</h1>
+
+  <!-- Section profil -->
+  <section class="setting-section">
+    <h2>Profil</h2>
+    <div class="profile-settings">
+     <div class="avatar">M</div> 
+      <div>
+        <input type="file" (change)="onProfilePictureChange($event)">
+        <button (click)="updateProfile()">Mettre à jour</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section langue -->
+  <section class="setting-section">
+    <h2>Langue</h2>
+    <select [(ngModel)]="selectedLanguage" (change)="changeLanguage()">
+      <option value="fr">Français</option>
+      <option value="en">Anglais</option>
+    </select>
+  </section>
+
+  <!-- Section mode sombre -->
+  <section class="setting-section">
+    <h2>Thème</h2>
+    <label class="switch">
+      <input type="checkbox" [(ngModel)]="darkMode" (change)="toggleDarkMode()">
+      <span class="slider"></span>
+    </label>
+    <span>{{ darkMode ? 'Mode sombre activé' : 'Mode clair activé' }}</span>
+  </section>
+
+  <!-- Section mot de passe -->
+  <section class="setting-section">
+    <h2>Mot de passe</h2>
+    <input type="password" placeholder="Nouveau mot de passe" [(ngModel)]="newPassword">
+    <button (click)="updatePassword()">Modifier</button>
+  </section>
+</div>

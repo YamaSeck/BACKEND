@@ -18,16 +18,16 @@ interface Tache {
   styleUrls: ['./taches.scss']
 })
 export class TachesComponent {
-  // ✅ Liste des tâches existantes
+  // Liste des tâches existantes
   taches: Tache[] = [
-    { titre: 'Préparer le rapport mensuel', responsable: 'A. Diop', etat: 'En cours', echeance: '08/10/2025' },
-    { titre: 'Mettre à jour le trombinoscope', responsable: 'M. Ndiaye', etat: 'En attente', echeance: '12/10/2025' },
+    { titre: 'Préparer le rapport mensuel', responsable: 'M. Sall', etat: 'En cours', echeance: '08/10/2025' },
+    { titre: 'Mettre à jour le trombinoscope', responsable: 'B. Diagne', etat: 'En attente', echeance: '12/10/2025' },
   ];
 
-  // ✅ Nouvelle tâche
+  // Nouvelle tâche
   nouvelleTache: Tache = { titre: '', responsable: '', etat: 'En attente', echeance: '' };
 
-  // ✅ Ajouter une tâche
+  // Ajouter une tâche
   ajouterTache() {
     if (this.nouvelleTache.titre.trim() && this.nouvelleTache.responsable.trim()) {
       this.taches.push({ ...this.nouvelleTache });
@@ -35,12 +35,12 @@ export class TachesComponent {
     }
   }
 
-  // ✅ Supprimer une tâche
+  //  Supprimer une tâche
   supprimerTache(index: number) {
     this.taches.splice(index, 1);
   }
 
-  // ✅ Modifier l’état
+  //  Modifier l’état
   changerEtat(tache: Tache, nouvelEtat: string) {
     tache.etat = nouvelEtat;
   }

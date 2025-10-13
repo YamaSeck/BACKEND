@@ -1,1 +1,31 @@
-<p>publications works!</p>
+<div class="publications-container">
+  <h2>📰 Gestion des publications</h2>
+
+  <!-- 📌 Formulaire d'ajout / modification -->
+  <form (ngSubmit)="selectedPublication ? updatePublication() : addPublication()" class="form">
+    <input type="text" placeholder="Titre" [(ngModel)]="titre" name="titre" required>
+    <input type="text" placeholder="Auteur" [(ngModel)]="auteur" name="auteur" required>
+    <textarea placeholder="Contenu..." [(ngModel)]="contenu" name="contenu" required></textarea>
+
+    <button type="submit">
+      {{ selectedPublication ? '💾 Modifier' : '➕ Ajouter' }}
+    </button>
+    <button type="button" (click)="resetForm()" *ngIf="selectedPublication">❌ Annuler</button>
+  </form>
+
+  <!-- 📋 Liste des publications -->
+  <div *ngFor="let pub of publications" class="publication-card">
+    <h3>{{ pub.titre }}</h3>
+    <p class="meta">Publié le {{ pub.date }} par <strong>{{ pub.auteur }}</strong></p>
+    <p>{{ pub.contenu }}</p>
+
+    <div class="actions">
+      <button (click)="editPublication(pub)">📝 </button>
+      <button (click)="deletePublication(pub.id)">🗑️ </button>
+    </div>
+  </div>
+
+  <div *ngIf="publications.length === 0" class="empty">
+    Aucune publication pour le moment.
+  </div>
+</div>

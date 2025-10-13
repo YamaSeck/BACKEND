@@ -2,10 +2,14 @@ import { Component } from '@angular/core';
 
 @Component({
   selector: 'app-applications',
-  imports: [],
+  standalone: true,
   templateUrl: './applications.html',
-  styleUrl: './applications.scss'
+  styleUrls: ['./applications.scss']
 })
 export class ApplicationsComponent {
+
+  openApp(url: string) {
+    window.open(url, '_blank');  // ouvre l’application dans un nouvel onglet
+  }
 
 }
